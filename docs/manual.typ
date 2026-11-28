@@ -1,4 +1,4 @@
-#import "@preview/beautiframe:0.4.6": *
+#import "@preview/beautiframe:0.4.7": *
 
 #set document(title: "Beautiframe Manual", author: "Nathan Scheinmann")
 
@@ -129,7 +129,7 @@
 #grid(
   columns: (1fr, auto),
   text(size: 10pt)[Nathan Scheinmann],
-  text(size: 10pt, fill: muted)[Version 0.4.6],
+  text(size: 10pt, fill: muted)[Version 0.4.7],
 )
 
 #pagebreak()
@@ -166,7 +166,7 @@
 == Quick Start
 
 ```typst
-#import "@preview/beautiframe:0.4.6": *
+#import "@preview/beautiframe:0.4.7": *
 
 #theorem(name: "Pythagorean")[
   In a right triangle: $a^2 + b^2 = c^2$
@@ -184,7 +184,7 @@
 === French Math Quick Start
 
 ```typst
-#import "@preview/beautiframe:0.4.6": *
+#import "@preview/beautiframe:0.4.7": *
 
 #preset-french-math()   // or #preset-french-math-bw()
 
@@ -1689,7 +1689,7 @@ Three unnumbered environments intended for course structure:
 == Example
 
 ```typst
-#import "@preview/beautiframe:0.4.6": *
+#import "@preview/beautiframe:0.4.7": *
 #preset-french-math()
 
 #theoreme(name: "Pythagore")[

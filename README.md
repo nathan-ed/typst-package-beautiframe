@@ -1,6 +1,6 @@
 # beautiframe
 
-[![beautiframe on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.4.6-239dad?labelColor=eee)](https://typst.app/universe/package/beautiframe)
+[![beautiframe on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.4.7-239dad?labelColor=eee)](https://typst.app/universe/package/beautiframe)
 [![Full package manual as PDF](https://img.shields.io/badge/Manual-pdf-333333?labelColor=eee)](https://github.com/nathan-ed/typst-package-beautiframe/blob/640ea4d1ce9b46ea415cbe84ae74b23539d603cf/docs/manual.pdf)
 [![Distributed under the MIT license](https://img.shields.io/badge/License-MIT-333333?labelColor=eee)](LICENSE)
 
@@ -65,7 +65,7 @@ Beautiful theorem-like environments with 9 distinctive styles and a French math 
 ## Quick Start
 
 ```typst
-#import "@preview/beautiframe:0.4.6": *
+#import "@preview/beautiframe:0.4.7": *
 
 #theorem(name: "Pythagorean")[
   In a right triangle: $a^2 + b^2 = c^2$
@@ -276,7 +276,7 @@ Voir #env-refs(<def-limite>, <prop-limite>, page: false).
 One-call setup for French secondary math courses:
 
 ```typst
-#import "@preview/beautiframe:0.4.6": *
+#import "@preview/beautiframe:0.4.7": *
 
 // Color version (cours style, blue accent, bold labels, QED square)
 #preset-french-math()
@@ -562,7 +562,7 @@ See the [full manual](https://github.com/nathan-ed/typst-package-beautiframe/blo
 
 ## Changelog
 
-### [Unreleased]
+### [0.4.7] - 2026-11-28
 
 #### Added
 - `counter-mode` on `beautiframe-setup`: `"independent"` (default), `"shared"` (one counter for every numbered environment; `counter-shared: true` is a shorthand), a `counter(...)`, a dictionary mapping environments to a built-in type, a group name or a counter (with an optional `default`), or a function. Works with `link-to-section`, `counter-reset`, `env-ref` and `env-refs`. Contributed by [@RythenGlyth](https://github.com/RythenGlyth) in [#1](https://github.com/nathan-ed/typst-package-beautiframe/pull/1)
