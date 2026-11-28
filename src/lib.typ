@@ -1125,7 +1125,7 @@
   v(spacing.below)
 }
 
-#let env(
+#let _env(
   type: "theorem",
   name: none,
   number: auto,
@@ -1141,12 +1141,13 @@
   counter-key: none,
   space: none,
   space-height: 3cm,
-  // Internal: set by new-env, which numbers on its own counter.
-  _custom-spec: none,
+  // Set by new-env, which numbers on its own counter (not part of env's
+  // public signature).
+  custom-spec: none,
   body,
 ) = {
-  let counter-spec = if _custom-spec != none {
-    _custom-spec
+  let counter-spec = if custom-spec != none {
+    custom-spec
   } else if counter-key != none {
     let own = counter(counter-key)
     _counter-spec(own, (), override: own)
@@ -1195,6 +1196,39 @@
     )
   ]
 }
+
+// The public environment function: _env without its internal parameter.
+#let env(
+  type: "theorem",
+  name: none,
+  number: auto,
+  ref-number: auto,
+  label: none,
+  display-label: none,
+  color: none,
+  qr: none,
+  instructor: auto,
+  env-key: none,
+  counter-key: none,
+  space: none,
+  space-height: 3cm,
+  body,
+) = _env(
+  type: type,
+  name: name,
+  number: number,
+  ref-number: ref-number,
+  label: label,
+  display-label: display-label,
+  color: color,
+  qr: qr,
+  instructor: instructor,
+  env-key: env-key,
+  counter-key: counter-key,
+  space: space,
+  space-height: space-height,
+  body,
+)
 
 #let _env-ref-page-text(
   targets,
@@ -1502,13 +1536,13 @@
       if singular-label not in r { r.insert(singular-label, registration) }
       r
     })
-    env(
+    _env(
       type: base,
       display-label: display-label,
       color: color,
       name: actual-name,
       number: if number == auto and not numbered { none } else { number },
-      _custom-spec: counter-spec,
+      custom-spec: counter-spec,
       label: label,
       qr: qr,
       instructor: instructor,
